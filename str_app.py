@@ -21,7 +21,7 @@ if "logged_in" not in st.session_state:
 
 if not st.session_state.logged_in:
 
-    st.title("Sales Management System")
+    st.title("📊Sales Management System")
     st.subheader("Login")
 
     with st.form("login_form"):
@@ -66,7 +66,7 @@ if not st.session_state.logged_in:
 
     st.stop()
 
-st.title(" Sales Management Dashboard")
+st.title("Sales Management Dashboard")
 
 st.write(f"Welcome, **{st.session_state.username}**")
 
@@ -79,7 +79,6 @@ if st.button("Logout"):
 try:
     conn = get_connection()
 
-    # Load branches for the Super Admin filter
     branch_df = pd.read_sql(
         "SELECT branch_id, branch_name FROM branches ORDER BY branch_name",
         conn
@@ -254,14 +253,14 @@ role = st.session_state.role.strip().lower()
 
 if role == "super admin":
     page_options = [
-        "Customer Sales Report",
+
         "New Customer Sales Entry",
         "Payment Split Entry",
         "SQL Analysis"
     ]
 else:
     page_options = [
-        "Customer Sales Report",
+        
         "New Customer Sales Entry",
         "Payment Split Entry"
     ]
@@ -411,7 +410,7 @@ elif page == "Payment Split Entry":
                     st.error("Payment cannot be greater than the pending amount.")
                 else:
                     try:
-                        # Recheck the selected sale before saving.
+                        
                         cursor = conn.cursor(dictionary=True)
 
                         if role == "admin":
@@ -647,29 +646,29 @@ if page == "SQL Analysis":
             SELECT * FROM payment_splits_table
         """,
 
-        "Q4 - Sales by Branch": """
+        "Q4 - Sales by (Chennai) Branch": """
             SELECT s.*
             FROM customer_sales_table s
             JOIN branches b ON s.branch_ID = b.branch_id
             WHERE UPPER(b.branch_name) = 'CHENNAI'
         """,
 
-        "Q6 - Total Gross Sales": """
+        "Q5 - Total Gross Sales": """
             SELECT SUM(gross_sales) AS total_gross_sales
             FROM customer_sales_table
         """,
 
-        "Q7 - Total Received Amount": """
+        "Q6 - Total Received Amount": """
             SELECT SUM(received_amount) AS total_received_amount
             FROM customer_sales_table
         """,
 
-        "Q8 - Total Pending Amount": """
+        "Q7 - Total Pending Amount": """
             SELECT SUM(pending_amount) AS total_pending_amount
             FROM customer_sales_table
         """,
 
-        "Q9 - Sales Count by Branch": """
+        "Q8 - Sales Count by Branch": """
             SELECT b.branch_name, COUNT(s.sales_id) AS total_sales
             FROM branches b
             LEFT JOIN customer_sales_table s
@@ -677,13 +676,13 @@ if page == "SQL Analysis":
             GROUP BY b.branch_id, b.branch_name
         """,
 
-        "Q11 - Sales with Branch Name": """
+        "Q9 - Sales with Branch Name": """
             SELECT s.*, b.branch_name
             FROM customer_sales_table s
             JOIN branches b ON s.branch_ID = b.branch_id
         """,
 
-        "Q12 - Total Payment per Sale": """
+        "Q10 - Total Payment per Sale": """
             SELECT s.sales_id, s.name AS customer_name,
                    s.gross_sales,
                    COALESCE(SUM(p.amount_paid), 0) AS total_payment_received
@@ -693,7 +692,7 @@ if page == "SQL Analysis":
             GROUP BY s.sales_id, s.name, s.gross_sales
         """,
 
-        "Q13 - Sales with Payment Method": """
+        "Q11 - Sales with Payment Method": """
             SELECT s.sales_id, s.name AS customer_name,
                    s.product_name, p.payment_date,
                    p.amount_paid, p.payment_method
@@ -702,7 +701,7 @@ if page == "SQL Analysis":
                 ON s.sales_id = p.sale_id
         """,
 
-        "Q14 - Sales with Branch Admin": """
+        "Q12 - Sales with Branch Admin": """
             SELECT s.sales_id, s.name AS customer_name,
                    s.product_name, s.gross_sales,
                    b.branch_name, b.branch_admin_name
@@ -710,13 +709,13 @@ if page == "SQL Analysis":
             JOIN branches b ON s.branch_ID = b.branch_id
         """,
 
-        "Q16 - Pending Greater Than 5000": """
+        "Q13 - Pending Greater Than 5000": """
             SELECT *
             FROM customer_sales_table
             WHERE pending_amount > 5000
         """,
 
-        "Q17 - Highest Gross Sales Branch": """
+        "Q14 - Highest Gross Sales Branch": """
             SELECT b.branch_name,
                    SUM(s.gross_sales) AS total_gross_sales
             FROM branches b
@@ -727,7 +726,7 @@ if page == "SQL Analysis":
             LIMIT 1
         """,
 
-        "Q18 - Monthly Sales Summary": """
+        "Q15 - Monthly Sales Summary": """
             SELECT YEAR(sales_date) AS sales_year,
                    MONTH(sales_date) AS sales_month,
                    COUNT(*) AS total_sales,
@@ -739,7 +738,7 @@ if page == "SQL Analysis":
             ORDER BY sales_year, sales_month
         """,
 
-        "Q19 - Collection by Payment Method": """
+        "Q16 - Collection by Payment Method": """
             SELECT payment_method,
                    SUM(amount_paid) AS total_collection
             FROM payment_splits_table
